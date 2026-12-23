@@ -1,0 +1,89 @@
+{
+  "title": "About the Couple (edit me)",
+  "defaultTime": 20,
+  "questions": [
+    {
+      "type": "choice",
+      "text": "Who said 'I love you' first?",
+      "choices": [
+        "[Partner A]",
+        "[Partner B]"
+      ],
+      "correct": 0,
+      "time": 15,
+      "fact": ""
+    },
+    {
+      "type": "choice",
+      "text": "Who is the better cook?",
+      "choices": [
+        "[Partner A]",
+        "[Partner B]"
+      ],
+      "correct": 0,
+      "time": 15,
+      "fact": ""
+    },
+    {
+      "type": "choice",
+      "text": "Who takes longer to get ready?",
+      "choices": [
+        "[Partner A]",
+        "[Partner B]"
+      ],
+      "correct": 0,
+      "time": 15,
+      "fact": ""
+    },
+    {
+      "type": "choice",
+      "text": "Who is more likely to get lost — even with GPS?",
+      "choices": [
+        "[Partner A]",
+        "[Partner B]"
+      ],
+      "correct": 0,
+      "time": 15,
+      "fact": ""
+    },
+    {
+      "type": "choice",
+      "text": "Who made the first move?",
+      "choices": [
+        "[Partner A]",
+        "[Partner B]"
+      ],
+      "correct": 0,
+      "time": 15,
+      "fact": ""
+    },
+    {
+      "type": "word",
+      "text": "In which city did they first meet?",
+      "answers": [
+        "[City]"
+      ],
+      "time": 25
+    },
+    {
+      "type": "choice",
+      "text": "Where did they go on their honeymoon?",
+      "choices": [
+        "[Option 1]",
+        "[Option 2]",
+        "[Option 3]",
+        "[Option 4]"
+      ],
+      "correct": 0,
+      "time": 20
+    },
+    {
+      "type": "word",
+      "text": "What was the name of their first pet? (or first car!)",
+      "answers": [
+        "[Answer]"
+      ],
+      "time": 25
+    }
+  ]
+}

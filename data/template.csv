@@ -1,0 +1,7 @@
+type,question,choice1,choice2,choice3,choice4,correct,time,points,fact,image,reveal_image
+choice,Which planet is known as the Red Planet?,Venus,Mars,Jupiter,Mercury,2,20,1,Iron oxide makes it red,,
+tf,Octopuses have three hearts.,True,False,,,1,15,1,,,
+word,Capital city of Japan?,,,,,Tokyo,20,1,,,
+word,Describe tonight in one word,,,,,,30,0,Poll - no right answer,,
+choice,Which country's flag is this?,South Korea,Bangladesh,Japan,Palau,3,15,1,,mystery-flag.jpg,
+word,Guess the close-up! What food is this?,,,,,pizza|pepperoni pizza,25,1,,pizza-closeup.jpg,pizza-full.jpg

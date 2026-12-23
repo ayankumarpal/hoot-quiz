@@ -1,0 +1,53 @@
+{
+  "id": "ivory-rose",
+  "name": "Ivory & Rose Gold (light)",
+  "description": "Light ivory background with rose-gold accents. Best in a dim room with a bright projector.",
+  "fonts": {
+    "display": "Lora",
+    "body": "Source Sans 3",
+    "serif": true,
+    "files": [
+      "lora/600.css",
+      "lora/700.css",
+      "source-sans-3/400.css",
+      "source-sans-3/600.css",
+      "source-sans-3/700.css"
+    ]
+  },
+  "motion": "calm",
+  "light": true,
+  "ornament": "❦",
+  "logo": "",
+  "colors": {
+    "bg0": "#fffdf8",
+    "bg1": "#f5ede0",
+    "bg2": "#e3d3bc",
+    "glow1": "rgba(183,110,121,.12)",
+    "glow2": "rgba(200,165,110,.16)",
+    "ink": "#2e231c",
+    "muted": "#7b6656",
+    "accent": "#b76e79",
+    "accentInk": "#ffffff",
+    "line": "rgba(183,110,121,.28)",
+    "veil": "rgba(250,246,238,.93)",
+    "panel": "rgba(70,45,25,.07)",
+    "panelStrong": "rgba(70,45,25,.13)",
+    "panelDeep": "rgba(255,255,255,.65)",
+    "shadow": "rgba(0,0,0,0)",
+    "choiceInk": "#ffffff",
+    "c0": "#a8444f",
+    "c1": "#3d5a80",
+    "c2": "#a97c2e",
+    "c3": "#4f7655",
+    "good": "#2f8a4c",
+    "bad": "#c0392b",
+    "silver": "#9aa3ad",
+    "bronze": "#a8703f"
+  },
+  "confetti": [
+    "#b76e79",
+    "#e8c4a0",
+    "#d4af37",
+    "#ffffff"
+  ]
+}

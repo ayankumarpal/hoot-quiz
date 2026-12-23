@@ -1,0 +1,53 @@
+{
+  "id": "midnight-champagne",
+  "name": "Midnight & Champagne",
+  "description": "Navy night sky with champagne gold. Elegant and understated.",
+  "fonts": {
+    "display": "Cormorant Garamond",
+    "body": "Montserrat",
+    "serif": true,
+    "files": [
+      "cormorant-garamond/600.css",
+      "cormorant-garamond/700.css",
+      "montserrat/400.css",
+      "montserrat/600.css",
+      "montserrat/700.css"
+    ]
+  },
+  "motion": "calm",
+  "light": false,
+  "ornament": "✧",
+  "logo": "",
+  "colors": {
+    "bg0": "#1d3050",
+    "bg1": "#0f1c31",
+    "bg2": "#040912",
+    "glow1": "rgba(230,199,156,.12)",
+    "glow2": "rgba(80,120,180,.18)",
+    "ink": "#f8f4ec",
+    "muted": "#d3c3a5",
+    "accent": "#e6c79c",
+    "accentInk": "#241a0c",
+    "line": "rgba(230,199,156,.2)",
+    "veil": "rgba(4,9,18,.88)",
+    "c0": "#8f3140",
+    "c1": "#2f5f8f",
+    "c2": "#a7843f",
+    "c3": "#3d7b5d",
+    "good": "#79c99a",
+    "bad": "#e77b72",
+    "silver": "#d5d9e0",
+    "bronze": "#c08a5a",
+    "panel": "rgba(255,245,230,.09)",
+    "panelStrong": "rgba(255,245,230,.16)",
+    "panelDeep": "rgba(0,0,0,.32)",
+    "shadow": "rgba(0,0,0,.35)",
+    "choiceInk": "#ffffff"
+  },
+  "confetti": [
+    "#e6c79c",
+    "#f8f4ec",
+    "#b8c7dc",
+    "#d9b98a"
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "title": "20 Years Together · Anniversary Quiz",
+  "defaultTime": 20,
+  "questions": [
+    {
+      "type": "word",
+      "text": "Warm-up! Describe the happy couple in ONE word.",
+      "answers": [],
+      "time": 30,
+      "fact": "No wrong answers — just a word cloud of love."
+    },
+    {
+      "type": "choice",
+      "text": "What is the traditional gift for a 20th wedding anniversary?",
+      "choices": [
+        "Silver",
+        "China",
+        "Pearl",
+        "Ruby"
+      ],
+      "correct": 1,
+      "time": 20,
+      "points": 1,
+      "fact": "China is traditional for 20 years; the modern list says platinum."
+    },
+    {
+      "type": "tf",
+      "text": "At the start of 2006, Pluto was still officially a planet.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "time": 15,
+      "fact": "Pluto was demoted to 'dwarf planet' in August 2006 — about 20 years ago."
+    },
+    {
+      "type": "choice",
+      "text": "Which song was Billboard's No. 1 song of the year in 2006?",
+      "choices": [
+        "Hips Don't Lie",
+        "Bad Day",
+        "Crazy",
+        "SexyBack"
+      ],
+      "correct": 1,
+      "time": 20,
+      "points": 1,
+      "fact": "Daniel Powter's 'Bad Day' topped the 2006 year-end chart — hopefully not the wedding theme!"
+    },
+    {
+      "type": "word",
+      "text": "Something old, something new, something borrowed, something blue… and a silver ______ in her shoe.",
+      "answers": [
+        "sixpence",
+        "six pence",
+        "sixpense"
+      ],
+      "time": 25,
+      "points": 1,
+      "fact": "The full rhyme ends with a silver sixpence for good fortune."
+    },
+    {
+      "type": "choice",
+      "text": "Which wedding anniversary is the RUBY anniversary?",
+      "choices": [
+        "25th",
+        "30th",
+        "40th",
+        "50th"
+      ],
+      "correct": 2,
+      "time": 20,
+      "points": 1,
+      "fact": "Ruby is 40 years. Pearl is 30, silver is 25, and gold is 50."
+    },
+    {
+      "type": "choice",
+      "text": "Who won the 2006 FIFA World Cup?",
+      "choices": [
+        "Brazil",
+        "France",
+        "Italy",
+        "Germany"
+      ],
+      "correct": 2,
+      "time": 20,
+      "points": 1,
+      "fact": "Italy beat France on penalties in the final in Berlin."
+    },
+    {
+      "type": "tf",
+      "text": "Whitney Houston wrote 'I Will Always Love You.'",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "time": 15,
+      "fact": "Dolly Parton wrote and first recorded it in 1973; Whitney's 1992 version made it a global hit."
+    },
+    {
+      "type": "word",
+      "text": "Name the coffee shop where the 'Friends' gang hung out.",
+      "answers": [
+        "Central Perk",
+        "CentralPerk",
+        "Central Park Perk"
+      ],
+      "time": 25,
+      "points": 1,
+      "fact": "Central Perk — and that orange couch was always free."
+    },
+    {
+      "type": "choice",
+      "text": "Twenty years together is roughly how many days?",
+      "choices": [
+        "6,500",
+        "7,000",
+        "7,305",
+        "8,760"
+      ],
+      "correct": 2,
+      "time": 20,
+      "points": 1,
+      "fact": "20 × 365, plus 5 leap days = 7,305 days. (8,760 is the hours in one year!)"
+    },
+    {
+      "type": "word",
+      "text": "What's the secret to 20 years together? One word.",
+      "answers": [],
+      "time": 30,
+      "fact": "Maybe the couple will tell us which answer is right…"
+    },
+    {
+      "type": "choice",
+      "text": "Which film won the Best Picture Oscar for 2006?",
+      "choices": [
+        "Little Miss Sunshine",
+        "The Departed",
+        "Babel",
+        "The Queen"
+      ],
+      "correct": 1,
+      "time": 20,
+      "points": 1,
+      "fact": "Martin Scorsese's 'The Departed' won Best Picture at the 2007 ceremony."
+    },
+    {
+      "type": "tf",
+      "text": "'Titanic' won 11 Academy Awards.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "time": 15,
+      "fact": "It tied the all-time record held by 'Ben-Hur' (and later matched by 'The Return of the King')."
+    },
+    {
+      "type": "word",
+      "text": "In 'My Big Fat Greek Wedding', what does the father spray on every ailment?",
+      "answers": [
+        "Windex"
+      ],
+      "time": 25,
+      "points": 1,
+      "fact": "Put some Windex on it!"
+    },
+    {
+      "type": "choice",
+      "text": "Ancient Romans believed a vein ran straight from the ring finger to the heart. What did they call it?",
+      "choices": [
+        "Vena cava",
+        "Vena amoris",
+        "Cor aureum",
+        "Amor vitae"
+      ],
+      "correct": 1,
+      "time": 20,
+      "points": 2,
+      "fact": "The 'vein of love' — the reason wedding rings go on that finger."
+    },
+    {
+      "type": "choice",
+      "text": "Which came first?",
+      "choices": [
+        "YouTube",
+        "The iPhone"
+      ],
+      "correct": 0,
+      "time": 15,
+      "points": 1,
+      "fact": "YouTube launched in 2005; the first iPhone was announced in January 2007."
+    },
+    {
+      "type": "choice",
+      "text": "In 2006, Google bought YouTube for about how much?",
+      "choices": [
+        "$165 million",
+        "$650 million",
+        "$1.65 billion",
+        "$16.5 billion"
+      ],
+      "correct": 2,
+      "time": 20,
+      "points": 1,
+      "fact": "$1.65 billion — a bargain in hindsight."
+    },
+    {
+      "type": "word",
+      "text": "Which bird is famous for 'proposing' to its mate by offering a perfect pebble?",
+      "answers": [
+        "penguin",
+        "penguins"
+      ],
+      "time": 25,
+      "points": 1,
+      "fact": "Gentoo penguins search for the smoothest pebble to win over a partner."
+    },
+    {
+      "type": "choice",
+      "text": "Where did Prince Charles and Lady Diana marry in 1981?",
+      "choices": [
+        "Westminster Abbey",
+        "St Paul's Cathedral",
+        "Windsor Castle",
+        "York Minster"
+      ],
+      "correct": 1,
+      "time": 20,
+      "points": 1,
+      "fact": "St Paul's Cathedral, watched by an estimated 750 million people."
+    },
+    {
+      "type": "tf",
+      "text": "The top tier of a wedding cake is traditionally saved to eat on the first anniversary.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "time": 15,
+      "fact": "Originally it was saved for the first baby's christening."
+    },
+    {
+      "type": "choice",
+      "text": "Sony's portable cassette player that changed music in 1979 was called the…",
+      "choices": [
+        "Discman",
+        "Walkman",
+        "Boombox",
+        "Soundabout"
+      ],
+      "correct": 1,
+      "time": 15,
+      "points": 1,
+      "fact": "The Walkman — and the pencil-to-rewind-the-tape trick."
+    },
+    {
+      "type": "word",
+      "text": "Best decade for music? Type it like 70s, 80s, 90s…",
+      "answers": [],
+      "time": 25,
+      "fact": "Let's settle this once and for all."
+    },
+    {
+      "type": "choice",
+      "text": "Which Nintendo console with motion controls was released in late 2006?",
+      "choices": [
+        "GameCube",
+        "Wii",
+        "Switch",
+        "DS"
+      ],
+      "correct": 1,
+      "time": 15,
+      "points": 1,
+      "fact": "The Wii made bowling in the living room a thing."
+    },
+    {
+      "type": "word",
+      "text": "Which 1990 film made 'Unchained Melody' famous again with a pottery-wheel scene?",
+      "answers": [
+        "Ghost"
+      ],
+      "time": 25,
+      "points": 1,
+      "fact": "Patrick Swayze and Demi Moore, and a lot of clay."
+    },
+    {
+      "type": "choice",
+      "text": "A 50th wedding anniversary is known as the…",
+      "choices": [
+        "Silver",
+        "Gold",
+        "Diamond",
+        "Platinum"
+      ],
+      "correct": 1,
+      "time": 15,
+      "points": 1,
+      "fact": "Golden. Diamond is 60 years."
+    },
+    {
+      "type": "tf",
+      "text": "The Rubik's Cube was invented in Japan.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "time": 15,
+      "fact": "Hungarian architect Ernő Rubik invented it in 1974."
+    },
+    {
+      "type": "choice",
+      "text": "'The Notebook' is based on a novel by which author?",
+      "choices": [
+        "Danielle Steel",
+        "Nicholas Sparks",
+        "John Grisham",
+        "Nora Roberts"
+      ],
+      "correct": 1,
+      "time": 20,
+      "points": 1,
+      "fact": "Nicholas Sparks' 1996 novel; the film came out in 2004."
+    },
+    {
+      "type": "word",
+      "text": "Y2K had everyone worried. What does the 'K' stand for?",
+      "answers": [
+        "thousand",
+        "kilo",
+        "1000"
+      ],
+      "time": 25,
+      "points": 1,
+      "fact": "K = kilo = thousand. Year 2 thousand."
+    },
+    {
+      "type": "choice",
+      "text": "Final trivia, double points! In what year did Facebook open to everyone, not just students?",
+      "choices": [
+        "2004",
+        "2005",
+        "2006",
+        "2008"
+      ],
+      "correct": 2,
+      "time": 20,
+      "points": 2,
+      "fact": "September 2006 — so the wedding photos probably weren't on Facebook at first!"
+    },
+    {
+      "type": "word",
+      "text": "Where should the couple celebrate their 25th? One word!",
+      "answers": [],
+      "time": 30,
+      "fact": "Start saving, you two!"
+    }
+  ]
+}

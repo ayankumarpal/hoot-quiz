@@ -1,0 +1,53 @@
+{
+  "id": "anniversary-burgundy",
+  "name": "Anniversary · Burgundy & Gold",
+  "description": "Deep wine with antique-gold accents and serif headings. Calm animations.",
+  "fonts": {
+    "display": "Playfair Display",
+    "body": "Lato",
+    "serif": true,
+    "files": [
+      "playfair-display/600.css",
+      "playfair-display/700.css",
+      "lato/400.css",
+      "lato/700.css",
+      "lato/900.css"
+    ]
+  },
+  "motion": "calm",
+  "light": false,
+  "ornament": "✦",
+  "logo": "",
+  "colors": {
+    "bg0": "#5c1b30",
+    "bg1": "#3d0f1f",
+    "bg2": "#14050b",
+    "glow1": "rgba(212,175,55,.13)",
+    "glow2": "rgba(150,35,65,.25)",
+    "ink": "#fbf6ec",
+    "muted": "#e2cdaa",
+    "accent": "#d4af37",
+    "accentInk": "#2a1a05",
+    "line": "rgba(212,175,55,.2)",
+    "veil": "rgba(14,4,8,.86)",
+    "c0": "#962a48",
+    "c1": "#25507f",
+    "c2": "#a97c1d",
+    "c3": "#2f6d50",
+    "good": "#6cc58a",
+    "bad": "#e5736b",
+    "silver": "#cfd2d8",
+    "bronze": "#b8804f",
+    "panel": "rgba(255,245,230,.09)",
+    "panelStrong": "rgba(255,245,230,.16)",
+    "panelDeep": "rgba(0,0,0,.32)",
+    "shadow": "rgba(0,0,0,.35)",
+    "choiceInk": "#ffffff"
+  },
+  "confetti": [
+    "#d4af37",
+    "#f3e5ab",
+    "#fbf6ec",
+    "#c98b96"
+  ]
+}

@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoot · Question editor</title>
+<link rel="icon" href="/img/owl.svg">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --c0:#e21b3c; --c1:#1368ce; --c2:#d89e00; --c3:#26890c; --ink:#1e1b4b; --line:#e4e1f5; --accent:#7c3aed; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #f6f5fb; color: var(--ink); }
+  header { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 20px; background: #fff; border-bottom: 1px solid var(--line); }
+  header h1 { font: 700 20px Fredoka, sans-serif; margin: 0 12px 0 0; display: flex; align-items: center; gap: 8px; }
+  header h1 img { width: 28px; }
+  main { max-width: 900px; margin: 0 auto; padding: 20px; }
+  button, select, input, textarea { font: inherit; }
+  .btn { padding: 8px 14px; border-radius: 9px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-weight: 600; color: var(--ink); text-decoration: none; display: inline-block; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.sm { padding: 4px 9px; font-size: 13px; }
+  .btn.danger { color: #b91c1c; }
+  .spacer { flex: 1; }
+  select, input[type=text], input[type=number], textarea { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+  .meta { display: grid; grid-template-columns: 1fr 160px; gap: 12px; background: #fff; padding: 16px; border-radius: 14px; border: 1px solid var(--line); }
+  label.f { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #5b5486; }
+  .q { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-top: 14px; }
+  .q-h { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .q-h .num { font: 700 18px Fredoka, sans-serif; width: 36px; }
+  .q textarea { width: 100%; resize: vertical; min-height: 54px; font-size: 16px; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .ch { display: flex; align-items: center; gap: 6px; border-radius: 10px; padding: 6px 8px; color: #fff; }
+  .ch input[type=text] { flex: 1; border: 0; }
+  .ch input[type=checkbox] { width: 20px; height: 20px; accent-color: #fff; }
+  .ch small { font-size: 11px; opacity: .9; }
+  .c0 { background: var(--c0); } .c1 { background: var(--c1); } .c2 { background: var(--c2); } .c3 { background: var(--c3); }
+  .opts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: flex-end; }
+  .opts label.f { flex: 0 0 auto; }
+  .opts label.f.grow { flex: 1 1 260px; }
+  .bar { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+  .msg { padding: 10px 14px; border-radius: 10px; margin-top: 14px; display: none; }
+  .msg.ok { display: block; background: #dcfce7; color: #166534; } .msg.bad { display: block; background: #fee2e2; color: #991b1b; white-space: pre-wrap; }
+  .gate { position: fixed; inset: 0; background: rgba(30,27,75,.6); display: grid; place-items: center; z-index: 10; }
+  .gate form { background: #fff; padding: 24px; border-radius: 16px; width: 300px; text-align: center; }
+  .gate input { width: 100%; margin: 12px 0; text-align: center; font-size: 18px; }
+  .count { color: #5b5486; font-size: 14px; }
+  .help { font-size: 13px; color: #5b5486; line-height: 1.5; background: #fff; border: 1px dashed var(--line); border-radius: 12px; padding: 12px 16px; margin-top: 18px; }
+  code { background: #f1effa; padding: 1px 5px; border-radius: 4px; }
+  .imgrow { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; align-items: stretch; }
+  .slot { width: 168px; border: 2px dashed #cfc9ea; border-radius: 12px; background: #faf9ff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; cursor: pointer; color: #5b5486; font-size: 12px; font-weight: 600; text-align: center; min-height: 112px; position: relative; }
+  .slot:hover, .slot.drag { border-color: var(--accent); background: #f3eeff; }
+  .slot img { max-width: 100%; max-height: 84px; border-radius: 8px; display: block; }
+  .slot .x { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: #1e1b4bcc; color: #fff; cursor: pointer; font-size: 12px; line-height: 22px; padding: 0; }
+  .slot .cap { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+  .slot-side { display: flex; flex-direction: column; justify-content: center; gap: 6px; font-size: 13px; color: #5b5486; }
+  .q.drag { outline: 3px dashed var(--accent); }
+  .modal { position: fixed; inset: 0; background: rgba(30,27,75,.55); z-index: 20; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .modal.open { display: flex; }
+  .sheet { background: #fff; border-radius: 18px; width: min(980px, 100%); max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; }
+  .sheet-h { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .sheet-h h2 { font: 700 20px Fredoka, sans-serif; margin: 0 8px 0 0; }
+  .drop { margin: 14px 18px 0; border: 2px dashed #cfc9ea; border-radius: 14px; padding: 14px; text-align: center; color: #5b5486; font-size: 14px; }
+  .drop.drag { border-color: var(--accent); background: #f3eeff; }
+  .lib { padding: 14px 18px 18px; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .tile { border: 2px solid var(--line); border-radius: 12px; padding: 6px; cursor: pointer; position: relative; background: #faf9ff; }
+  .tile:hover { border-color: var(--accent); }
+  .tile.sel { border-color: var(--accent); box-shadow: 0 0 0 3px #ddd0ff; }
+  .tile .th { height: 110px; display: grid; place-items: center; background: #fff; border-radius: 8px; overflow: hidden; }
+  .tile img { max-width: 100%; max-height: 110px; }
+  .tile .nm { font-size: 12px; margin-top: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tile .del { position: absolute; top: 4px; right: 4px; display: none; border: 0; border-radius: 6px; background: #fee2e2; color: #b91c1c; font-size: 11px; padding: 3px 6px; cursor: pointer; }
+  .tile:hover .del { display: block; }
+  .tile .ck { position: absolute; top: 8px; left: 8px; width: 18px; height: 18px; }
+  .prog { font-size: 13px; color: #5b5486; }
+  .urlrow { display: flex; gap: 8px; padding: 0 18px 14px; } .urlrow[hidden] { display: none; } .urlrow input { flex: 1; }
+</style>
+</head>
+<body>
+<div class="gate" id="gate"><form id="gf"><h2 style="font-family:Fredoka">Question editor</h2><p>Admin PIN</p><input id="pin" type="password" required><button class="btn primary" style="width:100%">Unlock</button><p id="gerr" style="color:#b91c1c"></p></form></div>
+<header>
+  <h1><img src="/img/owl.svg" alt="">Hoot editor</h1>
+  <select id="bankSel"></select>
+  <button class="btn" id="newBtn">New bank</button>
+  <button class="btn" id="libBtn">🖼 Images</button>
+  <label class="btn">Import JSON/CSV<input type="file" id="imp" accept=".json,.csv" hidden></label>
+  <span class="spacer"></span>
+  <button class="btn" id="dlBtn">Download JSON</button>
+  <button class="btn" id="csvTpl">CSV template</button>
+  <button class="btn primary" id="saveBtn">Save to server</button>
+</header>
+<main>
+  <div class="meta">
+    <label class="f">Quiz title<input type="text" id="title" maxlength="80"></label>
+    <label class="f">Default time (sec)<input type="number" id="dtime" min="5" max="240"></label>
+  </div>
+  <div id="msg" class="msg"></div>
+  <div id="list"></div>
+  <div class="bar">
+    <button class="btn" data-add="choice4">+ 4-choice</button>
+    <button class="btn" data-add="choice2">+ 2-choice / True-False</button>
+    <button class="btn" data-add="word">+ Word answer</button>
+    <button class="btn" data-add="poll">+ Word poll (no right answer)</button>
+    <span class="spacer"></span><span class="count" id="count"></span>
+  </div>
+  <div class="help">
+    <b>Tips.</b> Tick the box on each correct choice (more than one is allowed). For word answers, list accepted spellings separated by <code>|</code> — matching ignores case, accents and punctuation. A word question with no accepted answers becomes a poll: no points, just a word cloud. Points: 0 = no points, 1 = normal, 2 = double. The fact appears on the big screen after the reveal and on the Quick facts view.<br>
+    <b>Pictures.</b> Open <b>🖼 Images</b> to upload files or a whole folder (or drag them in). Click a question's picture slot to choose one, or drop an image straight onto a question. Add a <i>reveal picture</i> for “guess the close-up” rounds: the close-up shows during the question, the full photo appears with the answer. Select several images and press <b>Make questions from selected</b> to create one question per picture.<br>
+    <b>CSV columns:</b> <code>type,question,choice1,choice2,choice3,choice4,correct,time,points,fact,image,reveal_image</code> — type is <code>choice</code>, <code>tf</code> or <code>word</code>; correct is 1–4 (or <code>1|3</code>) for choices, or <code>answer|alt</code> for word; image columns hold a file name from the image library (upload the images first).
+  </div>
+</main>
+<div class="modal" id="modal"><div class="sheet">
+  <div class="sheet-h"><h2 id="mTitle">Image library</h2>
+    <label class="btn">Upload images<input type="file" id="upFiles" accept="image/jpeg,image/png,image/gif,image/webp" multiple hidden></label>
+    <label class="btn">Upload a folder<input type="file" id="upFolder" webkitdirectory multiple hidden></label>
+    <button class="btn primary" id="makeQs" title="Adds one question per selected image">Make questions from selected</button>
+    <span class="prog" id="prog"></span><span class="spacer"></span><button class="btn" id="mClose">Close</button></div>
+  <div class="drop" id="drop">Drag images or a whole folder here. Big photos are shrunk to 1600&nbsp;px before upload.</div>
+  <div class="urlrow" id="urlRow" hidden><input type="text" id="urlIn" placeholder="…or paste an image URL (https://…)"><button class="btn" id="urlUse">Use URL</button></div>
+  <div class="lib" id="lib"></div>
+</div></div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let PIN = sessionStorage.getItem('hoot.pin') || localStorage.getItem('hoot.pin') || '';
+let bank = { title: 'New quiz', defaultTime: 20, questions: [] };
+let bankId = null;
+let dirty = false;
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, { ...opts, headers: { 'Content-Type': 'application/json', 'x-admin-pin': PIN, ...(opts.headers || {}) } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+function msg(text, ok) { const m = $('#msg'); m.className = 'msg ' + (ok ? 'ok' : 'bad'); m.textContent = text; if (ok) setTimeout(() => (m.className = 'msg'), 3000); }
+
+$('#gf').addEventListener('submit', async (e) => { e.preventDefault(); PIN = $('#pin').value.trim(); await unlock(); });
+async function unlock() {
+  try { await refreshBanks(); sessionStorage.setItem('hoot.pin', PIN); $('#gate').style.display = 'none'; }
+  catch (e) { $('#gerr').textContent = e.message; $('#gate').style.display = 'grid'; }
+}
+async function refreshBanks(select) {
+  const list = await api('/api/banks');
+  $('#bankSel').innerHTML = `<option value="">— open a bank —</option>` + list.map((b) => `<option value="${esc(b.id)}">${esc(b.title)} (${b.count})</option>`).join('');
+  if (select) $('#bankSel').value = select;
+}
+$('#bankSel').addEventListener('change', async (e) => {
+  if (!e.target.value) return;
+  if (dirty && !confirm('Discard unsaved changes?')) { e.target.value = bankId || ''; return; }
+  try { bank = toEditable(await api('/api/banks/' + encodeURIComponent(e.target.value))); bankId = e.target.value; dirty = false; draw(); } catch (err) { msg(err.message); }
+});
+$('#newBtn').addEventListener('click', () => {
+  if (dirty && !confirm('Discard unsaved changes?')) return;
+  bank = { title: 'New quiz', defaultTime: 20, questions: [blank('choice4')] }; bankId = null; $('#bankSel').value = ''; dirty = true; draw();
+});
+
+function blank(kind) {
+  const pic = { image: '', revealImage: '', imageOnPhone: true };
+  if (kind === 'choice2') return { type: 'choice', text: '', choices: ['True', 'False'], correct: [0], time: '', points: 1, fact: '', ...pic };
+  if (kind === 'word') return { type: 'word', text: '', answers: [''], time: '', points: 1, fact: '', ...pic };
+  if (kind === 'poll') return { type: 'word', text: '', answers: [], time: '', points: 0, fact: '', ...pic };
+  return { type: 'choice', text: '', choices: ['', '', '', ''], correct: [0], time: '', points: 1, fact: '', ...pic };
+}
+const imgName = (v) => { v = String(v || '').trim(); return /^https?:/i.test(v) ? v : v.replace(/^\/?media\//, ''); };
+const thumb = (v) => (/^https?:/i.test(v) ? v : '/media/' + encodeURIComponent(v));
+function toEditable(b) {
+  const out = { title: b.title || 'Untitled', defaultTime: b.defaultTime || 20, questions: [] };
+  for (const q of b.questions || []) {
+    const type = ['word', 'text', 'open', 'poll'].includes(String(q.type).toLowerCase()) || (!q.choices && !String(q.type).match(/tf|choice|mc/i)) ? 'word' : 'choice';
+    if (type === 'choice') {
+      const choices = (q.choices && q.choices.length ? q.choices : ['True', 'False']).slice(0, 4);
+      let correct = Array.isArray(q.correct) ? q.correct : [q.correct];
+      correct = correct.map((c) => (typeof c === 'string' && /^[a-d]$/i.test(c) ? c.toUpperCase().charCodeAt(0) - 65 : Number(c))).filter((c) => Number.isInteger(c));
+      out.questions.push({ type, text: q.text || q.question || '', choices, correct, time: q.time ?? '', points: q.points ?? 1, fact: q.fact || '', image: imgName(q.image), revealImage: imgName(q.revealImage), imageOnPhone: q.imageOnPhone !== false });
+    } else {
+      let answers = q.answers ?? q.correct ?? [];
+      if (typeof answers === 'string') answers = answers.split('|');
+      out.questions.push({ type, text: q.text || q.question || '', answers, time: q.time ?? '', points: q.points ?? (answers.length ? 1 : 0), fact: q.fact || '', image: imgName(q.image), revealImage: imgName(q.revealImage), imageOnPhone: q.imageOnPhone !== false });
+    }
+  }
+  return out;
+}
+function toSavable() {
+  return {
+    title: bank.title, defaultTime: Number(bank.defaultTime) || 20,
+    questions: bank.questions.map((q) => {
+      const o = { type: q.type, text: q.text, points: Number(q.points) };
+      if (q.time !== '' && q.time != null) o.time = Number(q.time);
+      if (q.fact) o.fact = q.fact;
+      if (q.image) { o.image = q.image; if (q.revealImage) o.revealImage = q.revealImage; if (q.imageOnPhone === false) o.imageOnPhone = false; }
+      if (q.type === 'choice') { o.choices = q.choices; o.correct = q.correct; } else o.answers = q.answers.filter((a) => a.trim());
+      return o;
+    }),
+  };
+}
+
+function slot(v, field, label, hint) {
+  return v ? `<div class="slot" data-pick="${field}" title="${esc(v)}"><button class="x" data-clear="${field}" title="Remove">✕</button><img src="${esc(thumb(v))}" alt=""><span class="cap">${label}: ${esc(v)}</span></div>`
+    : `<div class="slot" data-pick="${field}"><span style="font-size:22px">🖼</span><span>+ ${label}</span><span class="cap" style="white-space:normal">${hint}</span></div>`;
+}
+function draw() {
+  $('#title').value = bank.title; $('#dtime').value = bank.defaultTime;
+  $('#count').textContent = `${bank.questions.length} question${bank.questions.length === 1 ? '' : 's'}${bank.questions.length > 50 ? ' — more than 50 makes a long game' : ''}`;
+  $('#list').innerHTML = bank.questions.map((q, i) => {
+    const typeSel = q.type === 'choice' ? (q.choices.length === 2 ? 'choice2' : 'choice4') : (q.answers.length ? 'word' : 'poll');
+    let body;
+    if (q.type === 'choice') {
+      body = `<div class="choices">${q.choices.map((c, j) => `<label class="ch c${j}"><input type="checkbox" data-k="correct" data-j="${j}" ${q.correct.includes(j) ? 'checked' : ''} title="Correct answer"><input type="text" data-k="choice" data-j="${j}" value="${esc(c)}" placeholder="Choice ${j + 1}"></label>`).join('')}</div>`;
+    } else if (typeSel === 'word') {
+      body = `<div class="opts"><label class="f grow">Accepted answers (separate with |)<input type="text" data-k="answers" value="${esc(q.answers.join('|'))}" placeholder="Paris|Paree"></label></div>`;
+    } else body = `<p class="count" style="margin:8px 0 0">Poll — every answer goes into the word cloud. No points.</p>`;
+    return `<div class="q" data-i="${i}">
+      <div class="q-h"><span class="num">${i + 1}</span>
+        <select data-k="kind"><option value="choice4" ${typeSel === 'choice4' ? 'selected' : ''}>4 choices</option><option value="choice2" ${typeSel === 'choice2' ? 'selected' : ''}>2 choices</option><option value="word" ${typeSel === 'word' ? 'selected' : ''}>Word answer</option><option value="poll" ${typeSel === 'poll' ? 'selected' : ''}>Word poll</option></select>
+        <span class="spacer"></span>
+        <button class="btn sm" data-op="up" title="Move up">↑</button><button class="btn sm" data-op="down" title="Move down">↓</button>
+        <button class="btn sm" data-op="dup">Duplicate</button><button class="btn sm danger" data-op="del">Delete</button></div>
+      <textarea data-k="text" placeholder="Question text">${esc(q.text)}</textarea>
+      ${body}
+      <div class="opts">
+        <label class="f">Time (s)<input type="number" data-k="time" min="5" max="240" value="${esc(q.time)}" placeholder="${bank.defaultTime}" style="width:90px"></label>
+        ${typeSel === 'poll' ? '' : `<label class="f">Points<select data-k="points"><option value="1" ${q.points == 1 ? 'selected' : ''}>Normal</option><option value="2" ${q.points == 2 ? 'selected' : ''}>Double</option><option value="0" ${q.points == 0 ? 'selected' : ''}>None</option></select></label>`}
+        <label class="f grow">Quick fact (optional)<input type="text" data-k="fact" value="${esc(q.fact)}" placeholder="Shown after the answer is revealed"></label>
+      </div>
+      <div class="imgrow">
+        ${slot(q.image, 'image', 'Picture', 'Click to pick, or drop an image here')}
+        ${q.image ? slot(q.revealImage, 'revealImage', 'Reveal picture', 'Optional: swaps in when the answer is shown') : ''}
+        ${q.image ? `<div class="slot-side"><label><input type="checkbox" data-k="imageOnPhone" ${q.imageOnPhone !== false ? 'checked' : ''}> Also show on phones</label><span>Projector: press Z to enlarge</span></div>` : ''}
+      </div></div>`;
+  }).join('');
+}
+
+$('#title').addEventListener('input', (e) => { bank.title = e.target.value; dirty = true; });
+$('#dtime').addEventListener('input', (e) => { bank.defaultTime = e.target.value; dirty = true; });
+$('#list').addEventListener('input', (e) => {
+  const card = e.target.closest('.q'); if (!card) return;
+  const q = bank.questions[card.dataset.i], k = e.target.dataset.k; dirty = true;
+  if (k === 'text' || k === 'fact' || k === 'image') q[k] = e.target.value;
+  else if (k === 'time') q.time = e.target.value;
+  else if (k === 'points') q.points = Number(e.target.value);
+  else if (k === 'choice') q.choices[e.target.dataset.j] = e.target.value;
+  else if (k === 'answers') q.answers = e.target.value.split('|');
+});
+$('#list').addEventListener('change', (e) => {
+  const card = e.target.closest('.q'); if (!card) return;
+  const i = Number(card.dataset.i), q = bank.questions[i], k = e.target.dataset.k; dirty = true;
+  if (k === 'imageOnPhone') { q.imageOnPhone = e.target.checked; return; }
+  if (k === 'correct') {
+    const j = Number(e.target.dataset.j);
+    q.correct = e.target.checked ? [...new Set([...q.correct, j])] : q.correct.filter((x) => x !== j);
+  } else if (k === 'kind') {
+    const nb = blank(e.target.value);
+    nb.text = q.text; nb.fact = q.fact; nb.time = q.time; nb.image = q.image; nb.revealImage = q.revealImage; nb.imageOnPhone = q.imageOnPhone;
+    if (nb.type === 'choice' && q.type === 'choice') { nb.choices = [...q.choices, '', '', ''].slice(0, nb.choices.length); nb.correct = q.correct.filter((c) => c < nb.choices.length); if (!nb.correct.length) nb.correct = [0]; }
+    bank.questions[i] = nb; draw();
+  }
+});
+$('#list').addEventListener('click', (e) => {
+  const card = e.target.closest('.q');
+  const clr = e.target.closest('[data-clear]');
+  if (clr) { const q = bank.questions[card.dataset.i]; q[clr.dataset.clear] = ''; if (clr.dataset.clear === 'image') q.revealImage = ''; dirty = true; draw(); return; }
+  const pk = e.target.closest('[data-pick]');
+  if (pk) { openLibrary({ qi: Number(card.dataset.i), field: pk.dataset.pick }); return; }
+  const op = e.target.dataset.op; if (!op) return;
+  const i = Number(e.target.closest('.q').dataset.i), qs = bank.questions; dirty = true;
+  if (op === 'del' && confirm('Delete this question?')) qs.splice(i, 1);
+  if (op === 'dup') qs.splice(i + 1, 0, JSON.parse(JSON.stringify(qs[i])));
+  if (op === 'up' && i > 0) [qs[i - 1], qs[i]] = [qs[i], qs[i - 1]];
+  if (op === 'down' && i < qs.length - 1) [qs[i + 1], qs[i]] = [qs[i], qs[i + 1]];
+  draw();
+});
+document.querySelectorAll('[data-add]').forEach((b) => b.addEventListener('click', () => { bank.questions.push(blank(b.dataset.add)); dirty = true; draw(); window.scrollTo(0, document.body.scrollHeight); }));
+
+$('#saveBtn').addEventListener('click', async () => {
+  try {
+    const r = await api('/api/banks', { method: 'POST', body: JSON.stringify({ bank: toSavable(), id: bankId || undefined }) });
+    bankId = r.id; dirty = false; await refreshBanks(r.id);
+    msg(`Saved “${bank.title}” (${r.count} questions). Pick it from the host screen's Game setup menu.`, true);
+  } catch (e) { msg(e.message); }
+});
+$('#dlBtn').addEventListener('click', () => download((bankId || 'quiz') + '.json', JSON.stringify(toSavable(), null, 2), 'application/json'));
+$('#csvTpl').addEventListener('click', () => download('hoot-template.csv',
+  'type,question,choice1,choice2,choice3,choice4,correct,time,points,fact,image,reveal_image\n' +
+  'choice,Which planet is known as the Red Planet?,Venus,Mars,Jupiter,Mercury,2,20,1,Iron oxide makes it red\n' +
+  'tf,Octopuses have three hearts.,True,False,,,1,15,1,\n' +
+  'word,Capital city of Japan?,,,,,Tokyo,20,1,\n' +
+  'word,Describe tonight in one word,,,,,,30,0,Poll - no right answer\n', 'text/csv'));
+function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); URL.revokeObjectURL(a.href); }
+$('#imp').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const text = await f.text(); e.target.value = '';
+  try {
+    if (/\.csv$/i.test(f.name)) { const r = await api('/api/validate', { method: 'POST', body: JSON.stringify({ csv: text, title: f.name.replace(/\.csv$/i, '') }) }); bank = toEditable(r.bank); }
+    else bank = toEditable(JSON.parse(text));
+    bankId = null; dirty = true; $('#bankSel').value = ''; draw(); msg(`Imported ${bank.questions.length} questions — review, then Save.`, true);
+  } catch (err) { msg('Import failed: ' + err.message); }
+});
+window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+// ---------------- image library ----------------
+let LIB = [], pickFor = null, selected = new Set();
+async function loadLib() { LIB = await api('/api/media'); drawLib(); }
+function openLibrary(target = null) {
+  pickFor = target; selected.clear();
+  $('#mTitle').textContent = target ? `Pick the ${target.field === 'revealImage' ? 'reveal picture' : 'picture'} for question ${target.qi + 1}` : 'Image library';
+  $('#makeQs').hidden = !!target; $('#urlRow').hidden = !target; $('#urlIn').value = '';
+  $('#modal').classList.add('open'); loadLib().catch((e) => msg(e.message));
+}
+function closeLib() { $('#modal').classList.remove('open'); pickFor = null; }
+function drawLib() {
+  $('#lib').innerHTML = LIB.length ? LIB.map((m) => `<div class="tile${selected.has(m.name) ? ' sel' : ''}" data-name="${esc(m.name)}">
+      ${pickFor ? '' : `<input type="checkbox" class="ck" ${selected.has(m.name) ? 'checked' : ''}>`}
+      <div class="th"><img loading="lazy" src="${esc(m.url)}" alt=""></div><div class="nm" title="${esc(m.name)}">${esc(m.name)}</div>
+      <button class="del" data-del="${esc(m.name)}">Delete</button></div>`).join('')
+    : '<p class="count">No images yet — upload some above.</p>';
+  $('#makeQs').textContent = selected.size ? `Make ${selected.size} question${selected.size > 1 ? 's' : ''} from selected` : 'Make questions from selected';
+}
+function assign(name) {
+  const q = bank.questions[pickFor.qi]; q[pickFor.field] = name; dirty = true; closeLib(); draw();
+}
+$('#libBtn').addEventListener('click', () => openLibrary());
+$('#mClose').addEventListener('click', closeLib);
+$('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeLib(); });
+$('#urlUse').addEventListener('click', () => { const u = $('#urlIn').value.trim(); if (/^https?:\/\//i.test(u)) assign(u); });
+$('#lib').addEventListener('click', async (e) => {
+  const del = e.target.closest('[data-del]');
+  if (del) {
+    e.stopPropagation();
+    if (!confirm(`Delete ${del.dataset.del}?`)) return;
+    try { await api('/api/media/' + encodeURIComponent(del.dataset.del), { method: 'DELETE' }); }
+    catch (err) { if (!confirm(err.message + '\nDelete anyway? Those questions will lose their picture.')) return; await api('/api/media/' + encodeURIComponent(del.dataset.del) + '?force=1', { method: 'DELETE' }); }
+    return loadLib();
+  }
+  const t = e.target.closest('.tile'); if (!t) return;
+  if (pickFor) return assign(t.dataset.name);
+  selected.has(t.dataset.name) ? selected.delete(t.dataset.name) : selected.add(t.dataset.name); drawLib();
+});
+$('#makeQs').addEventListener('click', () => {
+  if (!selected.size) return msg('Tick some images first.');
+  // Keep the library order (newest first) reversed so a folder upload keeps its file order.
+  const names = LIB.map((m) => m.name).filter((n) => selected.has(n)).reverse();
+  if (bank.questions.length === 1 && !bank.questions[0].text) bank.questions = [];
+  names.forEach((n) => { const q = blank('choice4'); q.image = n; q.text = 'What is shown in this picture?'; bank.questions.push(q); });
+  dirty = true; closeLib(); draw(); msg(`Added ${names.length} picture questions at the end — fill in the text and answers, then Save.`, true);
+  window.scrollTo(0, document.body.scrollHeight);
+});
+
+// Shrink big photos in the browser before upload: max 1600 px on the long side.
+async function prepare(file) {
+  if (file.type === 'image/gif') return file; // keep animation
+  const native = /^image\/(jpeg|png|webp)$/.test(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name);
+  const bmp = await createImageBitmap(file).catch(() => null);
+  if (!bmp) { if (native) return file; throw new Error('this browser can\'t read that format (e.g. iPhone HEIC) — export it as JPG'); }
+  const MAX = 1600, scale = Math.min(1, MAX / Math.max(bmp.width, bmp.height));
+  if (native && scale === 1 && file.size < 1.5e6) return file;
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  const type = /png|webp|gif/.test(file.type) ? 'image/webp' : 'image/jpeg'; // webp keeps transparency
+  const blob = await new Promise((r) => c.toBlob(r, type, 0.86));
+  return blob && (!native || blob.size < file.size) ? blob : file;
+}
+async function uploadFiles(files) {
+  files = [...files].filter((f) => /^image\//.test(f.type) || /\.(jpe?g|png|gif|webp)$/i.test(f.name));
+  files.sort((a, b) => (a.webkitRelativePath || a.name).localeCompare(b.webkitRelativePath || b.name, undefined, { numeric: true }));
+  if (!files.length) { msg('No images found (JPG, PNG, GIF or WebP).'); return []; }
+  const names = [], errors = [];
+  for (let i = 0; i < files.length; i++) {
+    $('#prog').textContent = `Uploading ${i + 1} of ${files.length}…`;
+    try {
+      const body = await prepare(files[i]);
+      const r = await fetch('/api/media?name=' + encodeURIComponent(files[i].name), { method: 'POST', headers: { 'x-admin-pin': PIN, 'Content-Type': 'application/octet-stream' }, body });
+      const j = await r.json(); if (!r.ok) throw new Error(j.error);
+      names.push(j.name);
+    } catch (e) { errors.push(`${files[i].name}: ${e.message}`); }
+  }
+  $('#prog').textContent = `${names.length} uploaded${errors.length ? `, ${errors.length} failed` : ''}`;
+  if (errors.length) msg(errors.join('\n'));
+  await loadLib().catch(() => {});
+  if (!pickFor) names.forEach((n) => selected.add(n)), drawLib(); // pre-select new uploads for "Make questions"
+  return names;
+}
+$('#upFiles').addEventListener('change', async (e) => { const n = await uploadFiles(e.target.files); e.target.value = ''; if (pickFor && n[0]) assign(n[0]); });
+$('#upFolder').addEventListener('change', async (e) => { await uploadFiles(e.target.files); e.target.value = ''; });
+
+// Drag & drop: onto the library (files or folders) or straight onto a question card.
+async function droppedFiles(dt) {
+  const items = [...(dt.items || [])].map((i) => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
+  if (!items.length) return [...dt.files];
+  const out = [];
+  const walk = async (entry) => {
+    if (entry.isFile) out.push(await new Promise((r) => entry.file(r)));
+    else if (entry.isDirectory) { const rd = entry.createReader(); let batch; do { batch = await new Promise((r) => rd.readEntries(r)); for (const en of batch) await walk(en); } while (batch.length); }
+  };
+  for (const it of items) await walk(it);
+  return out;
+}
+const drop = $('#drop');
+['dragover', 'dragenter'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('drag'); }));
+drop.addEventListener('dragleave', () => drop.classList.remove('drag'));
+drop.addEventListener('drop', async (e) => { e.preventDefault(); drop.classList.remove('drag'); const n = await uploadFiles(await droppedFiles(e.dataTransfer)); if (pickFor && n[0]) assign(n[0]); });
+$('#list').addEventListener('dragover', (e) => { const c = e.target.closest('.q'); if (c && e.dataTransfer.types.includes('Files')) { e.preventDefault(); c.classList.add('drag'); } });
+$('#list').addEventListener('dragleave', (e) => { const c = e.target.closest('.q'); if (c && !c.contains(e.relatedTarget)) c.classList.remove('drag'); });
+$('#list').addEventListener('drop', async (e) => {
+  const c = e.target.closest('.q'); if (!c) return; e.preventDefault(); c.classList.remove('drag');
+  const field = e.target.closest('[data-pick]')?.dataset.pick || 'image';
+  const n = await uploadFiles(await droppedFiles(e.dataTransfer));
+  if (n[0]) { bank.questions[c.dataset.i][field] = n[0]; dirty = true; draw(); msg(`Added ${n[0]} to question ${Number(c.dataset.i) + 1}`, true); }
+});
+document.addEventListener('dragover', (e) => e.preventDefault()); // stop the browser opening dropped files
+document.addEventListener('drop', (e) => e.preventDefault());
+
+bank.questions.push(blank('choice4')); draw();
+if (PIN) unlock();
+</script>
+</body>
+</html>

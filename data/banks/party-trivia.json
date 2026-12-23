@@ -1,0 +1,31 @@
+{
+  "title": "Party Trivia Night",
+  "defaultTime": 20,
+  "questions": [
+    { "type": "choice", "text": "Which planet is known as the Red Planet?", "choices": ["Venus", "Mars", "Jupiter", "Mercury"], "correct": 1, "fact": "Mars looks red because its surface is rich in iron oxide — rust." },
+    { "type": "tf", "text": "Octopuses have three hearts.", "choices": ["True", "False"], "correct": 0, "time": 15, "fact": "Two hearts pump blood to the gills; the third pumps it to the rest of the body." },
+    { "type": "word", "text": "In one word: what is the largest ocean on Earth?", "answers": ["Pacific", "Pacific Ocean"], "time": 25, "fact": "The Pacific covers more area than all of Earth's land combined." },
+    { "type": "choice", "text": "How many sides does a hexagon have?", "choices": ["5", "6", "7", "8"], "correct": 1, "time": 15 },
+    { "type": "word", "text": "Describe tonight's party in ONE word!", "answers": [], "time": 30, "fact": "Poll question — no wrong answers, just a word cloud." },
+    { "type": "choice", "text": "Which element has the chemical symbol 'O'?", "choices": ["Gold", "Osmium", "Oxygen", "Oganesson"], "correct": 2, "time": 15 },
+    { "type": "tf", "text": "The Great Wall of China is visible from the Moon with the naked eye.", "choices": ["True", "False"], "correct": 1, "fact": "It's a myth — the wall is long but far too narrow to see from the Moon." },
+    { "type": "choice", "text": "What is the hardest natural substance?", "choices": ["Gold", "Iron", "Diamond", "Quartz"], "correct": 2 },
+    { "type": "choice", "text": "Which country gifted the Statue of Liberty to the USA?", "choices": ["France", "Spain"], "correct": 0, "time": 15, "fact": "It was dedicated in 1886 to mark friendship between the two nations." },
+    { "type": "word", "text": "What is the capital city of Japan?", "answers": ["Tokyo"], "time": 20 },
+    { "type": "choice", "text": "How many minutes are in a full day?", "choices": ["1,440", "1,240", "2,400", "960"], "correct": 0, "points": 2, "fact": "Double points! 24 hours × 60 minutes = 1,440." },
+    { "type": "tf", "text": "Bananas are berries, botanically speaking.", "choices": ["True", "False"], "correct": 0, "time": 15, "fact": "Bananas qualify as berries — strawberries, oddly, do not." },
+    { "type": "choice", "text": "Which instrument has 88 keys?", "choices": ["Organ", "Accordion", "Piano", "Harpsichord"], "correct": 2, "time": 15 },
+    { "type": "word", "text": "What colour do you get when you mix blue and yellow?", "answers": ["green"], "time": 15 },
+    { "type": "choice", "text": "What is the smallest prime number?", "choices": ["0", "1", "2", "3"], "correct": 2, "time": 15 },
+    { "type": "choice", "text": "Which animal is the tallest in the world?", "choices": ["Elephant", "Giraffe"], "correct": 1, "time": 10 },
+    { "type": "choice", "text": "In which continent is the Sahara Desert?", "choices": ["Asia", "Australia", "Africa", "South America"], "correct": 2 },
+    { "type": "word", "text": "What's your favourite pizza topping? (one word)", "answers": [], "time": 25 },
+    { "type": "tf", "text": "Lightning never strikes the same place twice.", "choices": ["True", "False"], "correct": 1, "fact": "The Empire State Building is hit roughly 20–25 times a year." },
+    { "type": "choice", "text": "How many players are on a soccer team on the field?", "choices": ["9", "10", "11", "12"], "correct": 2, "time": 15 },
+    { "type": "choice", "text": "What gas do plants absorb from the air?", "choices": ["Oxygen", "Nitrogen", "Carbon dioxide", "Helium"], "correct": 2 },
+    { "type": "word", "text": "Which planet has the most famous rings?", "answers": ["Saturn"], "time": 20 },
+    { "type": "choice", "text": "Which is the longest river in the world (by most measurements)?", "choices": ["Amazon", "Nile", "Yangtze", "Mississippi"], "correct": 1, "fact": "The Nile vs. Amazon debate is still alive — it depends on where you measure the source." },
+    { "type": "tf", "text": "Honey never spoils.", "choices": ["True", "False"], "correct": 0, "time": 15, "fact": "Edible honey has been found in ancient Egyptian tombs." },
+    { "type": "choice", "text": "Final question! What year did humans first land on the Moon?", "choices": ["1965", "1969", "1972", "1959"], "correct": 1, "points": 2, "fact": "Apollo 11 landed on 20 July 1969." }
+  ]
+}

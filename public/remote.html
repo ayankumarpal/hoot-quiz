@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120a33">
+<title>Hoot · Remote</title>
+<link rel="icon" href="/img/owl.svg">
+<link rel="stylesheet" href="/fonts/inter/500.css"><link rel="stylesheet" href="/fonts/inter/700.css">
+<link rel="stylesheet" href="/css/host.css">
+</head>
+<body class="host remote">
+  <div id="gate" class="gate">
+    <form id="gateForm" class="gate-card">
+      <img src="/img/owl.svg" alt="" class="gate-owl">
+      <h1>Hoot remote</h1>
+      <p>Control the projector from your phone</p>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" required>
+      <button type="submit">Unlock</button>
+      <p id="gateErr" class="err"></p>
+    </form>
+  </div>
+  <main id="stage"><svg id="ring"><circle id="ringBar"/></svg><div id="view"></div><canvas id="confetti"></canvas></main>
+  <aside id="dock" class="dock">
+    <div class="dock-status" id="status">—</div>
+    <button class="btn primary big" data-act="next">Next ▸</button>
+    <div class="grid">
+      <button class="btn" data-act="reveal">Reveal</button>
+      <button class="btn" data-show="leaderboard">Leaderboard</button>
+      <button class="btn" data-show="facts">Quick facts</button>
+      <button class="btn" data-show="wordcloud">Word cloud</button>
+      <button class="btn" data-show="podium">Podium</button>
+      <button class="btn" data-show="lobby">Join screen</button>
+    </div>
+    <details class="more">
+      <summary>Theme &amp; event</summary>
+      <label class="lbl">Theme
+        <select id="themeSel"></select>
+      </label>
+      <div class="theme-desc" id="themeDesc"></div>
+      <label class="lbl">Event title <input type="text" id="evTitle" maxlength="60" placeholder="e.g. Raj &amp; Meera · 25 Years"></label>
+      <label class="lbl">Subtitle <input type="text" id="evSub" maxlength="80" placeholder="e.g. Silver Anniversary Quiz"></label>
+      <label class="lbl">Logo <input type="text" id="evLogo" list="mediaList" maxlength="120" placeholder="blank = theme default"></label>
+      <datalist id="mediaList"></datalist>
+      <p class="hint">Logo: leave blank for the theme's default, type <b>none</b>, a symbol like ♥ or 💍, or an image name from the editor's image library.</p>
+      <div class="row"><button class="btn primary" id="evSave">Apply</button></div>
+    </details>
+    <details class="more">
+      <summary>Game setup</summary>
+      <label class="lbl">Question bank <select id="bankSel"></select></label>
+      <div class="row"><label class="btn file">Import JSON/CSV<input id="importFile" type="file" accept=".json,.csv" hidden></label></div>
+      <label class="lbl">Jump to question <select id="jumpSel"></select></label>
+      <div class="row"><button class="btn" id="lockBtn">Lock joining</button><button class="btn" id="soundBtn">Sound: on</button></div>
+      <div class="row">
+        <button class="btn warn" data-act="restart" data-confirm="Restart the quiz? Scores reset, players stay.">Restart</button>
+        <button class="btn danger" data-act="newSession" data-confirm="Start a brand-new session? All players are removed.">New session</button>
+      </div>
+      <div class="row"><button class="btn" id="exportBtn">Export results</button><button class="btn" id="fsBtn" hidden>Fullscreen</button></div>
+    </details>
+    <p id="dockErr" class="err"></p>
+  </aside>
+  <aside id="roster" class="roster"><span id="rosterCount"></span><ol id="rosterList"></ol></aside>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/host.js"></script>
+</body>
+</html>

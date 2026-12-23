@@ -1,0 +1,65 @@
+{
+  "title": "Picture Round",
+  "defaultTime": 20,
+  "questions": [
+    {
+      "type": "word",
+      "text": "Guess the close-up! What food is this?",
+      "image": "pizza-closeup.jpg",
+      "revealImage": "pizza-full.jpg",
+      "answers": ["pizza", "pepperoni pizza"],
+      "time": 25,
+      "fact": "Close-up during the question, the full photo appears on reveal."
+    },
+    {
+      "type": "choice",
+      "text": "How many yellow stars are in the sky?",
+      "image": "night-sky-stars.jpg",
+      "imageOnPhone": false,
+      "choices": ["12", "13", "14", "16"],
+      "correct": 2,
+      "time": 25,
+      "fact": "This picture was only on the big screen — no counting on your phone!"
+    },
+    {
+      "type": "choice",
+      "text": "In which month did the lemonade stand sell the most cups?",
+      "image": "sales-chart.png",
+      "choices": ["February", "April", "May", "June"],
+      "correct": 1
+    },
+    {
+      "type": "choice",
+      "text": "Which country's flag is this?",
+      "image": "mystery-flag.jpg",
+      "choices": ["South Korea", "Bangladesh", "Japan", "Palau"],
+      "correct": 2,
+      "time": 15,
+      "fact": "Japan's flag is called Nisshōki, the 'sun-mark flag'."
+    },
+    {
+      "type": "tf",
+      "text": "True or false: this shape is a hexagon.",
+      "image": "mystery-shape.jpg",
+      "choices": ["True", "False"],
+      "correct": 1,
+      "time": 10,
+      "fact": "Five sides make it a pentagon — a hexagon has six."
+    },
+    {
+      "type": "choice",
+      "text": "Odd one out: which colour appears exactly once?",
+      "image": "colour-dots.png",
+      "choices": ["Red", "Blue", "Yellow", "Green"],
+      "correct": 2,
+      "points": 2
+    },
+    {
+      "type": "word",
+      "text": "Give our owl mascot a name!",
+      "image": "owl-mascot.jpg",
+      "answers": [],
+      "time": 30
+    }
+  ]
+}

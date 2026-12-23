@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hoot · Host</title>
+<link rel="icon" href="/img/owl.svg">
+<link rel="stylesheet" href="/fonts/inter/500.css"><link rel="stylesheet" href="/fonts/inter/700.css">
+<link rel="stylesheet" href="/css/host.css">
+</head>
+<body class="host">
+  <!-- PIN gate -->
+  <div id="gate" class="gate">
+    <form id="gateForm" class="gate-card">
+      <img src="/img/owl.svg" alt="" class="gate-owl">
+      <h1>Hoot host</h1>
+      <p>Enter the admin PIN</p>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" required>
+      <button type="submit">Unlock</button>
+      <p id="gateErr" class="err"></p>
+    </form>
+  </div>
+
+  <!-- The projected circle. Everything the audience sees lives inside #stage. -->
+  <main id="stage" aria-live="polite">
+    <svg id="ring" viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="ring-track" cx="50" cy="50" r="48.6"/>
+      <circle id="ringBar" class="ring-bar" cx="50" cy="50" r="48.6" pathLength="100"/>
+    </svg>
+    <div id="view"></div>
+    <canvas id="confetti"></canvas>
+  </main>
+
+  <!-- Operator controls: sit in the corners, which fall outside a circular screen. Press H to hide. -->
+  <aside id="dock" class="dock">
+    <button class="pane-close" data-close="dock-open" title="Collapse (C)">✕</button>
+    <div class="dock-status" id="status">—</div>
+    <button class="btn primary big" data-act="next" title="Space / →">Next ▸</button>
+    <div class="grid">
+      <button class="btn" data-act="reveal" title="R">Reveal</button>
+      <button class="btn" data-show="leaderboard" title="L">Leaderboard</button>
+      <button class="btn" data-show="facts" title="F">Quick facts</button>
+      <button class="btn" data-show="wordcloud" title="W">Word cloud</button>
+      <button class="btn" data-show="podium" title="P">Podium</button>
+      <button class="btn" data-show="lobby" title="J">Join screen</button>
+    </div>
+    <details class="more">
+      <summary>Theme &amp; event</summary>
+      <label class="lbl">Theme
+        <select id="themeSel"></select>
+      </label>
+      <div class="theme-desc" id="themeDesc"></div>
+      <label class="lbl">Event title <input type="text" id="evTitle" maxlength="60" placeholder="e.g. Raj &amp; Meera · 25 Years"></label>
+      <label class="lbl">Subtitle <input type="text" id="evSub" maxlength="80" placeholder="e.g. Silver Anniversary Quiz"></label>
+      <label class="lbl">Logo <input type="text" id="evLogo" list="mediaList" maxlength="120" placeholder="blank = theme default"></label>
+      <datalist id="mediaList"></datalist>
+      <p class="hint">Logo: leave blank for the theme's default, type <b>none</b>, a symbol like ♥ or 💍, or an image name from the editor's image library.</p>
+      <div class="row"><button class="btn primary" id="evSave">Apply</button></div>
+    </details>
+    <details class="more">
+      <summary>Game setup</summary>
+      <label class="lbl">Question bank
+        <select id="bankSel"></select>
+      </label>
+      <div class="row">
+        <label class="btn file">Import JSON/CSV<input id="importFile" type="file" accept=".json,.csv,application/json,text/csv" hidden></label>
+        <a class="btn" href="/editor" target="_blank">Editor ↗</a>
+      </div>
+      <label class="lbl">Jump to question
+        <select id="jumpSel"></select>
+      </label>
+      <div class="row">
+        <button class="btn" id="lockBtn">Lock joining</button>
+        <button class="btn" id="soundBtn">Sound: on</button>
+      </div>
+      <div class="row">
+        <button class="btn warn" data-act="restart" data-confirm="Restart the quiz? Scores reset, players stay.">Restart</button>
+        <button class="btn danger" data-act="newSession" data-confirm="Start a brand-new session? All players are removed.">New session</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="exportBtn">Export results</button>
+        <button class="btn" id="fsBtn">Fullscreen</button>
+      </div>
+      <p class="hint">Keys: Space next · R reveal · L leaderboard · F facts · W words · P podium · J join · Z enlarge picture · C controls · V players · H hide everything</p>
+    </details>
+    <p id="dockErr" class="err"></p>
+  </aside>
+
+  <!-- Collapsed controls: one Next button plus toggles. Everything else opens on demand. -->
+  <div class="mini" id="mini">
+    <button id="miniNext" title="Next (Space)">Next ▸</button>
+    <button id="miniMore" title="Show all controls (C)">⚙</button>
+  </div>
+  <button class="roster-toggle" id="rosterToggle" title="Show players (V)">👥<span class="n" id="rosterMini">0</span></button>
+
+  <aside id="roster" class="roster">
+    <h3><button class="pane-close" data-close="roster-open" title="Collapse (V)">✕</button>Players <span id="rosterCount">0</span></h3>
+    <ol id="rosterList"></ol>
+    <p class="hint">Click a name to remove a player.</p>
+  </aside>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/host.js"></script>
+</body>
+</html>

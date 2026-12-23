@@ -1,0 +1,52 @@
+{
+  "id": "emerald-gold",
+  "name": "Emerald & Gold",
+  "description": "Rich emerald green with warm gold — classic and festive.",
+  "fonts": {
+    "display": "Libre Baskerville",
+    "body": "Lato",
+    "serif": true,
+    "files": [
+      "libre-baskerville/700.css",
+      "lato/400.css",
+      "lato/700.css",
+      "lato/900.css"
+    ]
+  },
+  "motion": "calm",
+  "light": false,
+  "ornament": "❖",
+  "logo": "",
+  "colors": {
+    "bg0": "#145c47",
+    "bg1": "#0b3b2d",
+    "bg2": "#03140f",
+    "glow1": "rgba(217,178,95,.14)",
+    "glow2": "rgba(40,140,110,.2)",
+    "ink": "#f7f4ea",
+    "muted": "#d6c9a0",
+    "accent": "#d9b25f",
+    "accentInk": "#241a05",
+    "line": "rgba(217,178,95,.22)",
+    "veil": "rgba(3,20,15,.88)",
+    "c0": "#9a3346",
+    "c1": "#2c5788",
+    "c2": "#a98227",
+    "c3": "#3f7f53",
+    "good": "#7fd19b",
+    "bad": "#ea7a6f",
+    "silver": "#d1d5d8",
+    "bronze": "#bb8450",
+    "panel": "rgba(255,245,230,.09)",
+    "panelStrong": "rgba(255,245,230,.16)",
+    "panelDeep": "rgba(0,0,0,.32)",
+    "shadow": "rgba(0,0,0,.35)",
+    "choiceInk": "#ffffff"
+  },
+  "confetti": [
+    "#d9b25f",
+    "#f7f4ea",
+    "#9fd8bd",
+    "#e8cf95"
+  ]
+}

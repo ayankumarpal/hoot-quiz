@@ -1,0 +1,22 @@
+# Render Blueprint — creates the Hoot web service with a small persistent disk.
+# Render dashboard → New → Blueprint → pick this repo. You'll be asked for ADMIN_PIN.
+services:
+  - type: web
+    name: hoot-quiz
+    runtime: node
+    plan: starter            # always on (the free plan sleeps after 15 idle minutes and has no disk)
+    region: virginia
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: ADMIN_PIN       # pick a long one, e.g. 6+ digits or a passphrase
+        sync: false
+      - key: DATA_DIR        # question banks, images, themes and settings live on the disk
+        value: /var/data
+      - key: NODE_VERSION
+        value: "22"
+    disk:
+      name: hoot-data
+      mountPath: /var/data
+      sizeGB: 1

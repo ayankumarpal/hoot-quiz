@@ -1,0 +1,56 @@
+{
+  "id": "classic-party",
+  "name": "Classic Party (bright)",
+  "description": "The original bright, playful game-show look.",
+  "fonts": {
+    "display": "Fredoka",
+    "body": "Inter",
+    "serif": false,
+    "files": [
+      "fredoka/500.css",
+      "fredoka/600.css",
+      "fredoka/700.css",
+      "inter/500.css",
+      "inter/700.css",
+      "inter/800.css"
+    ]
+  },
+  "motion": "lively",
+  "light": false,
+  "ornament": "★",
+  "logo": "/img/owl.svg",
+  "colors": {
+    "bg0": "#3b1d8f",
+    "bg1": "#2a1365",
+    "bg2": "#120a33",
+    "glow1": "rgba(236,72,153,.25)",
+    "glow2": "rgba(56,189,248,.2)",
+    "ink": "#ffffff",
+    "muted": "#c4b5fd",
+    "accent": "#fbbf24",
+    "accentInk": "#3b2300",
+    "line": "rgba(255,255,255,.08)",
+    "veil": "rgba(8,4,24,.82)",
+    "panel": "rgba(255,255,255,.1)",
+    "panelStrong": "rgba(255,255,255,.16)",
+    "panelDeep": "rgba(0,0,0,.28)",
+    "shadow": "rgba(0,0,0,.25)",
+    "choiceInk": "#ffffff",
+    "c0": "#e21b3c",
+    "c1": "#1368ce",
+    "c2": "#d89e00",
+    "c3": "#26890c",
+    "good": "#22c55e",
+    "bad": "#ef4444",
+    "silver": "#cbd5e1",
+    "bronze": "#d97706"
+  },
+  "confetti": [
+    "#fbbf24",
+    "#f472b6",
+    "#60a5fa",
+    "#34d399",
+    "#a78bfa",
+    "#ffffff"
+  ]
+}
